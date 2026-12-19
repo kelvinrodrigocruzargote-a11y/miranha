@@ -116,6 +116,16 @@ window.ARCHIVE_LOCALE_READY = (async () => {
     'Capitão América: Guerra Civil':'Captain America: Civil War','Homem-Aranha: De Volta ao Lar':'Spider-Man: Homecoming','Vingadores: Guerra Infinita':'Avengers: Infinity War','Vingadores: Ultimato':'Avengers: Endgame','Homem-Aranha: Longe de Casa':'Spider-Man: Far From Home','Homem-Aranha: Sem Volta Para Casa':'Spider-Man: No Way Home',
     'Guerra Civil':'Civil War','De Volta ao Lar':'Homecoming','Guerra Infinita':'Infinity War','Ultimato':'Endgame','Longe de Casa':'Far From Home','Sem Volta Para Casa':'No Way Home','Homem de Ferro':'Iron Man','Doutor Estranho':'Doctor Strange','Diretor':'Director','Roteirista':'Writer','Produtor':'Producer','Elenco confirmado':'Confirmed cast','Retrato de':'Portrait of','Abrir menu':'Open menu'
   };
+  Object.assign(labels, {
+    'VISÃO GERAL':'OVERVIEW','PROJECT DOOMSDAY':'PROJECT DOOMSDAY','O HERÓI DE VIZINHANÇA':'THE NEIGHBORHOOD HERO',
+    'A PRIMEIRA MISSÃO':'THE FIRST MISSION','O ESTALO':'THE SNAP','CINCO ANOS DEPOIS':'FIVE YEARS LATER','O LEGADO DE TONY':'TONY’S LEGACY','A RUPTURA':'THE RUPTURE','EVENTO CINEMATOGRÁFICO':'CINEMATIC EVENT',
+    'DIRETOR DA S.H.I.E.L.D.':'DIRECTOR OF S.H.I.E.L.D.','AMIGO E CONFIDENTE':'FRIEND AND CONFIDANT',
+    'ORIGEM':'ORIGIN','ESCOLHA':'CHOICE','RUPTURA':'RUPTURE','CONSEQUÊNCIA':'CONSEQUENCE','CONSEQUÊNCIA':'CONSEQUENCE','CONVERGÊNCIA':'CONVERGENCE',
+    'Mentor · legado':'Mentor · legacy','Herói · Earth-616':'Hero · Earth-616','Perda · retorno':'Loss · return','Identidade exposta':'Identity exposed','Universos em contato':'Universes in contact',
+    'ARQUIVO VISUAL':'VISUAL ARCHIVE','FIG. 01 — PETER PARKER / VARIANTE 001':'FIG. 01 — PETER PARKER / VARIANT 001','INSTÁVEL':'UNSTABLE',
+    'Doomsday — trailer oficial da Marvel':'Doomsday — official Marvel trailer','teaser oficial de':'official teaser for','Página oficial de':'Official page for','Elenco e personagens confirmados':'Confirmed cast and characters','Referências':'References',
+    'Homem-Aranha':'Spider-Man','Homem de Ferro':'Iron Man','Doutor Estranho':'Doctor Strange','Capitão América':'Captain America','Homem-Formiga':'Ant-Man','Pantera Negra':'Black Panther','Máquina de Combate':'War Machine','Gavião Arqueiro':'Hawkeye','Viúva Negra':'Black Widow','Soldado Invernal':'Winter Soldier','Senhor Fantástico':'Mr. Fantastic','Mulher Invisível':'Invisible Woman','O Coisa':'The Thing','Agente Americano':'U.S. Agent','Tocha Humana':'Human Torch','Guardião Vermelho':'Red Guardian','Sentinela':'Sentry','Fera':'Beast','Falcão':'Falcon','Noturno':'Nightcrawler','Fantasma':'Ghost','Mística':'Mystique','Produtora':'Producer','Filmes do MCU':'MCU films','Trilogia do Homem-Aranha (MCU)':'Spider-Man trilogy (MCU)'
+  });
   if (language === 'es') {
     for (const key of Object.keys(labels)) labels[key] = window.ARCHIVE_ES.labels[labels[key]] || labels[key];
     document.documentElement.lang = 'es';
@@ -125,7 +135,7 @@ window.ARCHIVE_LOCALE_READY = (async () => {
   const translate = value => value.replace(pattern, match => labels[match]);
   function translateNode(node) {
     if (node.nodeType === Node.TEXT_NODE) {
-      if (node.parentElement?.closest('script,style,select')) return;
+      if (node.parentElement?.closest('script,style,#language-select')) return;
       const value = translate(node.nodeValue);
       if (value !== node.nodeValue) node.nodeValue = value;
     } else if (node.nodeType === Node.ELEMENT_NODE) {
