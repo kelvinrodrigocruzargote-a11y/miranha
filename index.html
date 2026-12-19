@@ -18,6 +18,8 @@
   <link rel="stylesheet" href="styles.css" />
   <script src="runtime-config.js" defer></script>
   <script src="data.js" defer></script>
+  <script src="spanish.js" defer></script>
+  <script src="locale.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -28,7 +30,7 @@
     <nav class="main-nav" aria-label="Navegação principal">
       <a href="#inicio" class="active">INÍCIO</a><a href="#cronologia">CRONOLOGIA</a><a href="#personagens">PERSONAGENS</a><a href="#equipe">ELENCO & EQUIPE</a><a href="#multiverso">MULTIVERSO</a><a href="#doomsday">DOOMSDAY</a><a href="#conexoes">CONEXÕES</a><a href="#teorias">ARQUIVO</a>
     </nav>
-    <div class="top-actions"><span class="system-state"><i></i> SISTEMA ONLINE</span><button class="cinema-toggle" aria-pressed="false">◉ <span>MODO CINEMA</span></button></div>
+    <div class="top-actions"><span class="system-state"><i></i> SISTEMA ONLINE</span><select id="language-select" aria-label="Idioma / Language"><option value="auto">AUTO</option><option value="pt">PT</option><option value="en">EN</option><option value="es">ES</option></select><button class="cinema-toggle" aria-pressed="false">◉ <span>MODO CINEMA</span></button></div>
   </header>
   <main>
     <section id="inicio" class="hero">

@@ -1,4 +1,5 @@
 (async () => {
+  await window.ARCHIVE_LOCALE_READY;
   const catalogUrl = window.ARCHIVE_CONFIG?.catalogUrl;
   if (catalogUrl) {
     try {

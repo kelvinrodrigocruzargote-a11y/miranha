@@ -10,3 +10,66 @@
 @media(max-width:480px){.people-grid{grid-template-columns:repeat(2,1fr);gap:9px}.person-photo{height:150px}.person-card{padding:8px}.person-card h3{font-size:17px}.person-works{min-height:0}.trailer-grid{grid-template-columns:1fr}.trailer-caption{font-size:6px;padding:9px}.reference-links{display:grid;grid-template-columns:1fr}.modal-credit-list{grid-template-columns:1fr}}
 
 .poster.has-poster .poster-emblem,.poster.has-poster .poster-title,.poster.has-poster .poster-overline{display:none}
+
+/* Layout adjustments for touch screens and wider displays. */
+#language-select {
+  color: #e6ece9;
+  background: #101713;
+  border: 1px solid var(--line);
+  padding: 8px 5px;
+  font: 11px var(--mono);
+  border-radius: 3px;
+  cursor: pointer;
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .topbar { padding-inline: 5%; }
+  .mobile-menu { display: block; order: 3; cursor: pointer; }
+  .top-actions { margin-left: auto; margin-right: 16px; }
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: 75px;
+    left: 0;
+    right: 0;
+    height: auto;
+    padding: 12px 5% 20px;
+    background: #070908f7;
+    border-bottom: 1px solid var(--line);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .nav-open .main-nav { display: flex; }
+  .main-nav a { height: auto; padding: 12px 4px; font-size: 12px; }
+  .hero { min-height: 600px; height: min(760px, calc(100svh - 76px)); }
+  .character-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .people-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .top-actions { gap: 7px; margin-right: 8px; }
+  .mobile-menu { min-width: 38px; min-height: 40px; cursor: pointer; }
+  .hero { min-height: 640px; }
+  .hero h1 { font-size: clamp(48px, 13vw, 94px); }
+  .hero-description, .intro-text, .section-heading > p { font-size: 15px; line-height: 1.65; }
+  .character-grid, .people-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .person-role, .person-works { font-size: 11px; }
+  .person-card > a, .person-type { font-size: 10px; }
+  .crew-filter { min-height: 36px; font-size: 10px; }
+  .trailer-caption, .reference-links a { font-size: 10px; }
+}
+@media (max-width: 480px) {
+  .topbar { padding-inline: 4%; }
+  .brand { gap: 5px; }
+  .cinema-toggle { padding: 7px 5px; }
+  #language-select { padding: 8px 3px; font-size: 10px; }
+  .timeline-track { grid-template-columns: 1fr; gap: 18px; }
+  .film-card { display: grid; grid-template-columns: minmax(94px, 35%) 1fr; column-gap: 12px; align-content: start; text-align: left; }
+  .film-card .poster { grid-column: 1; grid-row: 1 / 6; width: 100%; }
+  .film-card .timeline-node { display: none; }
+  .film-card .film-meta, .film-card h3, .film-card .film-story-year, .film-card > p, .film-card .film-open { grid-column: 2; }
+  .film-card h3 { min-height: 0; font-size: 19px; }
+  .film-card .film-story-year, .film-card > p, .film-card .film-open { font-size: 10px; }
+  .film-card .film-meta { margin-top: 0; }
+  .doom-categories, .multiverse-bottom, .trailer-grid { grid-template-columns: 1fr; }
+  .filter-bar label { min-width: 0; }
+}
