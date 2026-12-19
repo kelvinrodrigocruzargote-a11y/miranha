@@ -18,4 +18,8 @@ const context = { window: {} };
 runInNewContext(await readFile(new URL('./data.js', import.meta.url), 'utf8'), context);
 await writeFile(new URL('catalog.json', output),
   JSON.stringify(context.window.ARCHIVE_DATA, null, 2) + '\n');
+await writeFile(new URL('sitemap.xml', output),
+  '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://miranha-self.vercel.app/</loc></url></urlset>\n');
+await writeFile(new URL('robots.txt', output),
+  'User-agent: *\nAllow: /\nSitemap: https://miranha-self.vercel.app/sitemap.xml\n');
 console.log('Site e catálogo gerados em dist/.');
